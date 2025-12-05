@@ -68,8 +68,8 @@ namespace KS2Drive
             Stream iconStream = Application.GetResourceStream(new Uri("pack://application:,,,/KS2Drive;component/Resources/Main.ico")).Stream;
             AppNotificationIcon.Icon = new System.Drawing.Icon(iconStream);
             AppNotificationIcon.Visible = true;
-            AppNotificationIcon.Text = "KS² Drive";
-            AppNotificationIcon.BalloonTipText = "KS² Drive";
+            AppNotificationIcon.Text = "CloudShare Drive";
+            AppNotificationIcon.BalloonTipText = "CloudShare Drive";
             AppNotificationIcon.MouseClick += (s, e) => { this.Dispatcher.Invoke(() => { AppMenu.IsOpen = !AppMenu.IsOpen; }); };
 
             #endregion
@@ -89,8 +89,8 @@ namespace KS2Drive
                     Dispatcher.Invoke(() => ItemsToLog.Add(e1));
                     if (!e1.Result.Equals("STATUS_SUCCESS"))
                     {
-                        if (!e1.AllowRetryOrRecover) Dispatcher.Invoke(() => AppNotificationIcon.ShowBalloonTip(3000, "KS² Drive", $"The action {e1.Method} for the file {e1.File} failed", System.Windows.Forms.ToolTipIcon.Warning));
-                        else Dispatcher.Invoke(() => AppNotificationIcon.ShowBalloonTip(3000, "KS² Drive", $"The action {e1.Method} for the file {e1.File} failed. You can recover this file via the LOG menu", System.Windows.Forms.ToolTipIcon.Warning));
+                        if (!e1.AllowRetryOrRecover) Dispatcher.Invoke(() => AppNotificationIcon.ShowBalloonTip(3000, "CloudShare网盘", $"The action {e1.Method} for the file {e1.File} failed", System.Windows.Forms.ToolTipIcon.Warning));
+                        else Dispatcher.Invoke(() => AppNotificationIcon.ShowBalloonTip(3000, "CloudShare网盘", $"The action {e1.Method} for the file {e1.File} failed. You can recover this file via the LOG menu", System.Windows.Forms.ToolTipIcon.Warning));
                     };
                 };
 
@@ -98,7 +98,7 @@ namespace KS2Drive
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        AppNotificationIcon.ShowBalloonTip(3000, "KS² Drive", $"Your credentials are invalid. Please update them in the Configuration panel", System.Windows.Forms.ToolTipIcon.Error);
+                        AppNotificationIcon.ShowBalloonTip(3000, "CloudShare网盘", $"Your credentials are invalid. Please update them in the Configuration panel", System.Windows.Forms.ToolTipIcon.Error);
                     });
                 };
 
@@ -109,14 +109,14 @@ namespace KS2Drive
             }
             catch
             {
-                MessageBox.Show("Cannot start WinFSP service. KS² Drive will now close", "", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Cannot start WinFSP service. CloudShare网盘 Drive will now close", "", MessageBoxButton.OK, MessageBoxImage.Error);
                 QuitApp();
                 return;
             }
 
             #endregion
 
-            Dispatcher.Invoke(() => AppNotificationIcon.ShowBalloonTip(3000, "KS² Drive", $"KS² Drive has started", System.Windows.Forms.ToolTipIcon.Info));
+            Dispatcher.Invoke(() => AppNotificationIcon.ShowBalloonTip(3000, "CloudShare网盘", $"CloudShare Drive has started", System.Windows.Forms.ToolTipIcon.Info));
 
             if (this.AppConfiguration.IsConfigured)
             {
@@ -210,12 +210,6 @@ namespace KS2Drive
         private void MenuExit_Click(object sender, RoutedEventArgs e)
         {
             QuitApp();
-        }
-
-        private void MenuAbout_Click(object sender, RoutedEventArgs e)
-        {
-            About.About A = new About.About();
-            A.ShowDialog();
         }
 
         #endregion

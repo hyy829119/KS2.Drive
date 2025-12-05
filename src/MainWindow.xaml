@@ -5,15 +5,14 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:KS2Drive"
-    mc:Ignorable="d" Height="430" Width="1370" ResizeMode="NoResize" Title="KS² Drive" >
+    mc:Ignorable="d" Height="430" Width="1370" ResizeMode="NoResize" Title="CloudShare网盘" >
     <Window.Resources>
         <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <ContextMenu x:Key="NotifierContextMenu" Placement="MousePoint">
-            <MenuItem Header="_MOUNT" Click="MenuMount_Click"/>
-            <MenuItem Header="_LOG" Click="MenuLog_Click" />
-            <MenuItem Header="_CONFIGURE" Click="MenuConfigure_Click" />
-            <MenuItem Header="_ABOUT" Click="MenuAbout_Click" />
-            <MenuItem Header="_EXIT" Click="MenuExit_Click"/>
+            <MenuItem Header="挂载" Click="MenuMount_Click"/>
+            <MenuItem Header="日志" Click="MenuLog_Click" />
+            <MenuItem Header="配置" Click="MenuConfigure_Click" />
+            <MenuItem Header="退出" Click="MenuExit_Click"/>
         </ContextMenu>
     </Window.Resources>
     <Grid Margin="5">
@@ -24,12 +23,12 @@
         <ListView Grid.Row="0" Grid.Column="0" x:Name="LogList" local:ListBoxBehavior.ScrollOnNewItem="true" Width="1350" BorderThickness="1" BorderBrush="Gray">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Date" Width="150" DisplayMemberBinding="{Binding Date}" />
-                    <GridViewColumn Header="ObjID" Width="50" DisplayMemberBinding="{Binding Object}" />
-                    <GridViewColumn Header="Method" Width="100" DisplayMemberBinding="{Binding Method}" />
-                    <GridViewColumn Header="File" Width="650" DisplayMemberBinding="{Binding File}" />
-                    <GridViewColumn Header="Result" Width="200" DisplayMemberBinding="{Binding Result}" />
-                    <GridViewColumn Header="Action" Width="120">
+                    <GridViewColumn Header="时间" Width="150" DisplayMemberBinding="{Binding Date}" />
+                    <GridViewColumn Header="对象ID" Width="50" DisplayMemberBinding="{Binding Object}" />
+                    <GridViewColumn Header="操作" Width="100" DisplayMemberBinding="{Binding Method}" />
+                    <GridViewColumn Header="文件" Width="650" DisplayMemberBinding="{Binding File}" />
+                    <GridViewColumn Header="操作结果" Width="200" DisplayMemberBinding="{Binding Result}" />
+                    <GridViewColumn Header="动作" Width="120">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
@@ -42,8 +41,8 @@
             </ListView.View>
         </ListView>
         <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
-            <Button x:Name="bt_ClearLog" Width="150" Margin="5" Click="bt_ClearLog_Click">Clear log</Button>
-            <Button x:Name="bt_ExportLog" Width="150" Margin="5" Click="bt_ExportLog_Click">Export log</Button>
+            <Button x:Name="bt_ClearLog" Width="150" Margin="5" Click="bt_ClearLog_Click">清理日志</Button>
+            <Button x:Name="bt_ExportLog" Width="150" Margin="5" Click="bt_ExportLog_Click">导出日志</Button>
         </StackPanel>
         
     </Grid>

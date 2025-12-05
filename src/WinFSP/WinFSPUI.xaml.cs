@@ -27,7 +27,7 @@ namespace KS2Drive.WinFSP
             CTS = new CancellationTokenSource();
             CT = CTS.Token;
 
-            InstallWinFSP.Content = $"KS² Drive requires {RequiredWinFSP.VersionName} to run.\nThis dependency is not installed.\n\nClick 'Install' to install it now.\n\nNote : If a previous version of WinFSP is already installed on your system,\nplease uninstall it first";
+            InstallWinFSP.Content = $"CloudShare网盘 requires {RequiredWinFSP.VersionName} to run.\nThis dependency is not installed.\n\nClick 'Install' to install it now.\n\nNote : If a previous version of WinFSP is already installed on your system,\nplease uninstall it first";
         }
 
         private void Bt_Quit_Click(object sender, RoutedEventArgs e)

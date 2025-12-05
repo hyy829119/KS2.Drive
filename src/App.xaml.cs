@@ -26,16 +26,16 @@ namespace KS2Drive
         public App()
         {
             bool MutexAcquisitionSuccess = false;
-            UnicityMutex = new Mutex(true, "KS2.Drive", out MutexAcquisitionSuccess);
+            UnicityMutex = new Mutex(true, "CloudShare Drive", out MutexAcquisitionSuccess);
             if (!MutexAcquisitionSuccess)
             {
-                MessageBox.Show("Another instance of this program is already runnning.", "KS² Drive");
+                MessageBox.Show("Another instance of this program is already runnning.", "CloudShare Drive");
                 App.Current.Shutdown();
             }
 
             #region Loading configuration
 
-            this.ConfigurationFolderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KS2Drive");
+            this.ConfigurationFolderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CloudShareDrive");
             if (!Directory.Exists(ConfigurationFolderPath))
             {
                 try

@@ -25,8 +25,8 @@
         <ProgressBar  x:Name="InstallingWinFSP" Visibility="Visible" Height="25" Margin="10" IsIndeterminate="True"></ProgressBar>
         </StackPanel>
 
-        <Button Grid.Row="1" Grid.Column="0" Content="Install" Margin="5" x:Name="btn_Install" Click="Btn_Install_Click"></Button>
-        <Button Grid.Row="1" Grid.Column="1" Content="Quit" Margin="5" x:Name="bt_Quit" Click="Bt_Quit_Click"></Button>
+        <Button Grid.Row="1" Grid.Column="0" Content="安装驱动" Margin="5" x:Name="btn_Install" Click="Btn_Install_Click"></Button>
+        <Button Grid.Row="1" Grid.Column="1" Content="退出" Margin="5" x:Name="bt_Quit" Click="Bt_Quit_Click"></Button>
     </Grid>
     
 

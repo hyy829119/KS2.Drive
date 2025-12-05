@@ -119,7 +119,7 @@ namespace KS2Drive.FS
             VolumeInfo = default(VolumeInfo);
             VolumeInfo.TotalSize = MaxFileNodes * (UInt64)MaxFileSize;
             VolumeInfo.FreeSize = MaxFileNodes * (UInt64)MaxFileSize;
-            VolumeInfo.SetVolumeLabel(VolumeLabel);
+            VolumeInfo.SetVolumeLabel("CloudShare");
             return STATUS_SUCCESS;
         }
 
@@ -127,7 +127,6 @@ namespace KS2Drive.FS
             String VolumeLabel,
             out VolumeInfo VolumeInfo)
         {
-            this.VolumeLabel = VolumeLabel;
             return GetVolumeInfo(out VolumeInfo);
         }
 
@@ -1734,32 +1733,32 @@ namespace KS2Drive.FS
             base.Unmounted(Host);
         }
 
-        private void TraceStart(string OperationId, FileNode CFN, [CallerMemberName]string Caller = "")
+        private void TraceStart(string OperationId, FileNode CFN, [CallerMemberName] string Caller = "")
         {
             logger.Trace($"{OperationId}|{Caller}|Start|{JsonConvert.SerializeObject(CFN)}");
         }
 
-        private void TraceStart(String OperationId, String FileName, [CallerMemberName]string Caller = "")
+        private void TraceStart(String OperationId, String FileName, [CallerMemberName] string Caller = "")
         {
             logger.Trace($"{OperationId}|{Caller}|Start|{FileName}");
         }
 
-        private void TraceEnd(String OperationId, FileNode CFN, String Result, [CallerMemberName]string Caller = "")
+        private void TraceEnd(String OperationId, FileNode CFN, String Result, [CallerMemberName] string Caller = "")
         {
             logger.Trace($"{OperationId}|{Caller}|End|{Result}");
         }
 
-        private void DebugStart(string OperationId, FileNode CFN, [CallerMemberName]string Caller = "")
+        private void DebugStart(string OperationId, FileNode CFN, [CallerMemberName] string Caller = "")
         {
             logger.Debug($"{OperationId}|{Caller}|Start|{JsonConvert.SerializeObject(CFN)}");
         }
 
-        private void DebugStart(String OperationId, String FileName, [CallerMemberName]string Caller = "")
+        private void DebugStart(String OperationId, String FileName, [CallerMemberName] string Caller = "")
         {
             logger.Debug($"{OperationId}|{Caller}|Start|{FileName}");
         }
 
-        private void DebugEnd(String OperationId, FileNode CFN, String Result, [CallerMemberName]string Caller = "")
+        private void DebugEnd(String OperationId, FileNode CFN, String Result, [CallerMemberName] string Caller = "")
         {
             logger.Debug($"{OperationId}|{Caller}|End|{Result}");
         }
